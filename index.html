@@ -1,252 +1,461 @@
 <!DOCTYPE html>
-<html 1ang="en">
+<html lang="pt-BR" class="no-js">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Complete Portfolio Website</title>
-  <link rel="shortcut icon" href"#" type="image/x-icon">
-  <!--box icons-->
-  <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
-  <!--custom css-->
-  <link rel="stylesheet" href="css/style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cassio Maia Novaes | AI Builder</title>
+  <meta name="description" content="Cassio Maia Novaes — AI Builder. Agentes de IA, automação de processos com n8n, RAG, APIs e Vibe Coding com engenharia de software real.">
+  <meta property="og:title" content="Cassio Maia Novaes | AI Builder">
+  <meta property="og:description" content="Agentes, automação e software de IA em produção — da dor de negócio ao produto funcionando em dias.">
+  <meta property="og:type" content="website">
+  <meta name="theme-color" content="#0a0e13">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%230a0e13'/><text x='16' y='22' text-anchor='middle' font-family='monospace' font-size='16' font-weight='700' fill='%2322d3ee'>CM</text></svg>">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
 
-  <header>
-    <a href="#" class="logo">Portfolio</a>
+  <!-- ================= HEADER ================= -->
+  <header class="header" id="header">
+    <div class="container header-inner">
+      <a href="#home" class="logo" aria-label="Início">
+        <span class="logo-mark">CM</span>
+        <span class="logo-text">cassio<span>.dev</span></span>
+      </a>
 
+      <nav class="nav" id="nav" aria-label="Navegação principal">
+        <a href="#diferencial">Diferencial</a>
+        <a href="#arquitetura">Como eu penso</a>
+        <a href="#projetos">Projetos</a>
+        <a href="#stack">Stack</a>
+        <a href="#sobre">Sobre</a>
+        <a href="#contato" class="nav-cta">Falar comigo</a>
+      </nav>
 
-    <div class="nav">
-    <a href="#home">Home</a>
-    <a href="#services">Services</a>
-    <a href="#portfolio">Portfolio</a>
-    <a href="#contact">Contact</a>
-    <a href="#about">About</a>
-    </div>
-  </header>
+      <button class="menu-toggle" id="menu-toggle" type="button"
+              aria-label="Abrir menu" aria-controls="nav" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
 
+  <main>
 
-  <!--home section-->
-  <section class= "home" id="home">
-      <div class="content">
-              <h3>Olá, eu sou</h3>
-              <h1>Cassio Maia</h1>
-              <h3>Desenvolvedor <span>Full-Stack</span></h3>
+    <!-- ================= HERO ================= -->
+    <section class="hero" id="home">
+      <div class="container hero-grid">
+        <div class="hero-content reveal">
+          <p class="eyebrow"><span class="dot"></span> Disponível para projetos e oportunidades</p>
+          <h1>
+            Cassio Maia Novaes
+            <span class="hero-role">AI Builder</span>
+          </h1>
+          <p class="hero-sub">
+            Agentes de IA, automação de processos e software em produção.
+            Eu transformo dores de negócio em produtos funcionais <strong>em dias, não semanas</strong> —
+            com a velocidade do Vibe Coding e a segurança da engenharia de software real.
+          </p>
 
-              <p>
-                Sou academico de Analise e Desenvolvimento de Sistemas, e estou sempre em busca de novos conhecimentos e desafios.
-                Estou em busca da minha primeira oportunidade na área de desenvolvimento de Software, tenho um conhecimento mais abrangente nas linguagens de programação como
-                CSS, HTML, JavaScript, Python, Java. Em banco de dados tenho um conhecimento basico em SQL, MySQL e PostgreSQL. Uma área que estou gostando muito é analise de dados,
-                porem quero navegar em tudo e aproveitar tudo que a área de TI tem a oferecer.
-              </p>
+          <ul class="hero-tags" aria-label="Especialidades">
+            <li>Agentes &amp; Tool Calling</li>
+            <li>RAG &amp; pgvector</li>
+            <li>n8n &amp; Webhooks</li>
+            <li>Python · Node.js</li>
+            <li>Supabase · Docker</li>
+          </ul>
 
-              <div class="social">
-                <a href="#"><i class='bx bxl-facebook'></i></a>
-                <a href="#"><i class='bx bxl-twitter'></i></a>
-                <a href="#"><i class='bx bxl-instagram'></i></a>
-                <a href="#"><i class='bx bxl-linkedin'></i></a>
-              </div>
+          <div class="hero-actions">
+            <a href="#projetos" class="btn btn-primary">Ver projetos <i class='bx bx-right-arrow-alt'></i></a>
+            <a href="#contato" class="btn btn-ghost">Falar comigo</a>
+          </div>
 
-              <div>
-                  <a href="#" class="btn">Dowload CV</a>
-              </div>
+          <div class="hero-social">
+            <a href="https://www.linkedin.com/in/cassio-maia-n/" target="_blank" rel="noopener" aria-label="LinkedIn"><i class='bx bxl-linkedin'></i></a>
+            <a href="https://github.com/maia-cassio" target="_blank" rel="noopener" aria-label="GitHub"><i class='bx bxl-github'></i></a>
+            <a href="mailto:cassiom.dev@gmail.com" aria-label="E-mail"><i class='bx bx-envelope'></i></a>
+            <span class="hero-location"><i class='bx bx-map'></i> Goiânia · GO</span>
+          </div>
+        </div>
+
+        <!-- Terminal animado: log de um agente em execução -->
+        <div class="terminal reveal" aria-label="Exemplo de execução de um agente">
+          <div class="terminal-bar">
+            <span class="tdot r"></span><span class="tdot y"></span><span class="tdot g"></span>
+            <span class="terminal-title">agent-runtime · prod</span>
+          </div>
+          <pre class="terminal-body" id="terminal-body" aria-live="off"></pre>
+        </div>
       </div>
-
-      <div class="home-img">
-        <img src="img/file.png" alt="Cassio Maia">
-
-  </section>
-  <!--/home section-->
-
-
-  <!--service section-->
-  <section class="services" id="services">
-    <h2>Nossos <span>Serviços</span></h2>
-
-
-    <div class="services-container">
-      <div class="service-box">
-        <i class='bx bx-code-alt'></i>
-        <h3>Web Desenvolvedor</h3>
-
-
-        <p>
-          Desenvolvimento de sites, sistemas e aplicativos web.
-
-
-        </p>
-        <a href="#" class="btn">Leia Mais</a>
-      </div>
-
-
-      <div class="service-box">
-        <i class='bx bx-code-curly'></i>
-        <h3>Desenvolvedor Back End</h3>
-
-
-        <p>
-          Desenvolvimento de Sistemas e Aplicações Back End com linguagem Java, PHP e Python.
-
-
-        </p>
-        <a href="#" class="btn">Leia Mais</a>
-      </div>
-    
-     <div class="service-box">
-        <i class='bx bx-code-block'></i>
-        <h3>Desenvolvimento Front End</h3>
-
-
-        <p>
-          Desenvolvimento de Sistemas e Aplicações Front End com linguagem HTML, CSS e JavaScript.
-
-
-        </p>
-        <a href="#" class="btn">Leia Mais</a>
-      </div>
-    </div>   
-  </section>
-
-
-  <!--/service section-->
-
-
-  <!--portifolio section-->
-  <section class="portfolio" id="portfolio">
-    <h2> Ultimos  <span>Projetos</Span></h2>
-
-
-    <div class="portfolio-container">
-      <div class="portfolio-box">
-        <img src="img/desenvolvedor web.jpg" alt="Portifolio 1">
-
-
-        <div class="portfolio-layer">
-          <h4>Desenvolvedor Web</h4>
-
-
-          <p>
-            Desenvolvimento de sites, sistemas e aplicativos web.  
-          
-          </p>
-
-
-          <a href="#"><i class='bx bx-link-external'></i></a>
-        </div>
-
-
-      </div>
-
-
-      <div class="portfolio-box">
-         <img src="img/Desenvolvedor Front End.avif" alt="Portifolio 2">
-
-
-
-        <div class="portfolio-layer">
-          <h4>Desenvolvedor Front End</h4>
-
-
-          <p>
-            Desenvolvimento de Aplicações Front End usando as liguagens HTML, CSS e JavaScript.  
-          
-          </p>
-
-
-          <a href="#"><i class='bx bx-link-external'></i></a>
-        </div>
-
-
-      </div>
-       <div class="portfolio-box">
-         <img src="img/Desenvolvedor Back End.jpg" alt="Portifolio 3">
-
-
-        <div class="portfolio-layer">
-          <h4>Desenvolvedor Back End</h4>
-
-
-          <p>
-            Desenvolvimento de Aplicações Back End usando as liguagens Java, PHP e Python.  
-          
-          </p>
-
-
-          <a href="#"><i class='bx bx-link-external'></i></a>
-        </div>
-
-
-      </div>
-    
-
-
-  <!--/portifolio section-->
-
-
-  <!--contact section-->
-  <section class="contact" id="contact">
-    <h2>Contato <span>Comigo!<span></h2>
-
-
-    <form action"">
-      <div class="input-box">
-        <input type="text" placeholder="Nome Completo">
-        <input type="email" placeholder="E-mail">
-      </div>
-
-
-      <div class="input-box">
-        <input type="number" placeholder="Numero Telefone">
-        <input type="text" placeholder="Assunto">
-      </div>
-
-
-      <textarea cols="30" rows="10" placeholder="Mensagem"></textarea>
-
-
-      <a href="#" class="btn">Enviar Mensagem</a>
-    </form>
-  </section>
-  <!--/contact section-->
-
-
-  <!--about section-->
-  <section class="about" id="about">
-    <div class="about-img">
-      <img src="img/file.png" alt="Sobre mim">
-      </div>
-
-
-      <div class="about-content">
-        <h3>Sobre mim</h3>
-        <h1>Desenvolvedor <span>Full-Stack</h1>
-
-
-        <p>
-          Sempre fui fascinado pelo mundo da tecnologia, depois de me ver
-estagnado em minha profissão decidi dar um passo muito grande em
-minha vida, iniciar meu curso na área de TI, sempre fui um grande
-curioso busquei conhecimento em pequenos vídeos e aulas gratuitas
-em meios de comunicação, sempre tive imerso nesse mundo. Como
-profissional busco aprender a cada dia mais, estou aberto ao
-conhecimento e quero crescer e chegar a patamares antes não
-imaginados.
-Sei que o caminho e longo e estou extremamente disposto a iniciar
-essa caminhada com entusiasmo e dedicação.
-        </p>
-
-
-        <a href="#" class="btn">Leia Mais</a>
-  </section>
-  <!--/about section-->
-
-
-  <!--footer section-->
-  <footer>
-    <p> Copyright &copy; 2025 <span> &lt;/Cassio Maia&gt;. </span> Todos os direitos reservados.
-    </p>
-  <!--/footer section-->
+    </section>
+
+    <!-- ================= DIFERENCIAL ================= -->
+    <section class="section" id="diferencial">
+      <div class="container">
+        <header class="section-head reveal">
+          <p class="kicker">// proposta de valor</p>
+          <h2>Onde três mundos se encontram</h2>
+          <p class="section-lead">
+            Eu atuo na interseção entre orquestração low-code ágil, Vibe Coding e engenharia de software.
+            É essa combinação que entrega <strong>velocidade sem sacrificar confiabilidade</strong>.
+          </p>
+        </header>
+
+        <div class="pillars">
+          <article class="pillar reveal">
+            <div class="pillar-icon"><i class='bx bx-git-branch'></i></div>
+            <h3>Orquestração ágil</h3>
+            <p>n8n, Power Automate e Make para conectar sistemas rápido, com sub-fluxos modulares, retries e tratamento de erros.</p>
+            <p class="pillar-gap"><i class='bx bx-x'></i> Onde ferramentas visuais travam em lógica complexa…</p>
+          </article>
+
+          <article class="pillar pillar-center reveal">
+            <div class="pillar-icon"><i class='bx bx-bolt-circle'></i></div>
+            <h3>Vibe Coding</h3>
+            <p>Lovable, Cursor e Claude Code para sair da ideia ao protótipo funcionando — e do protótipo à produção — em tempo recorde.</p>
+            <p class="pillar-gap"><i class='bx bx-x'></i> Onde o desenvolvimento tradicional leva semanas…</p>
+          </article>
+
+          <article class="pillar reveal">
+            <div class="pillar-icon"><i class='bx bx-code-block'></i></div>
+            <h3>Engenharia real</h3>
+            <p>Python, Node.js, PostgreSQL, Docker e APIs REST para escrever código determinístico, sanitizar dados e sustentar a operação.</p>
+            <p class="pillar-gap"><i class='bx bx-x'></i> Onde “curiosos de prompt” param no demo…</p>
+          </article>
+        </div>
+
+        <div class="builder-note reveal">
+          <i class='bx bx-target-lock'></i>
+          <p><strong>Mentalidade de builder:</strong> foco em ROI, horas operacionais economizadas, resiliência de infraestrutura e soluções que funcionam de ponta a ponta.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= ARQUITETURA ================= -->
+    <section class="section section-alt" id="arquitetura">
+      <div class="container">
+        <header class="section-head reveal">
+          <p class="kicker">// como eu penso</p>
+          <h2>O caminho do dado</h2>
+          <p class="section-lead">
+            A IA decide a rota; o código valida e grava. Clique em cada etapa para ver o que acontece nela.
+          </p>
+        </header>
+
+        <div class="flow reveal" role="tablist" aria-label="Etapas do pipeline">
+          <!-- botões gerados em js/script.js -->
+        </div>
+
+        <div class="flow-panel reveal" id="flow-panel" role="tabpanel" aria-live="polite"></div>
+
+        <div class="principles">
+          <article class="principle reveal">
+            <i class='bx bx-check-shield'></i>
+            <h3>Determinismo nos dados</h3>
+            <p>O LLM escolhe a ferramenta; schemas e validações em Python/JS garantem que só dado correto chegue ao banco.</p>
+          </article>
+          <article class="principle reveal">
+            <i class='bx bx-shield-quarter'></i>
+            <h3>Guardrails contra alucinação</h3>
+            <p>Prompts defensivos, respostas ancoradas via RAG e avaliação híbrida: regras lógicas + LLM-as-a-Judge.</p>
+          </article>
+          <article class="principle reveal">
+            <i class='bx bx-revision'></i>
+            <h3>Resiliência</h3>
+            <p>Error Triggers, políticas de retry, filas assíncronas e sub-fluxos desacoplados. Falha de API não derruba o atendimento.</p>
+          </article>
+          <article class="principle reveal">
+            <i class='bx bx-line-chart'></i>
+            <h3>Observabilidade</h3>
+            <p>SQL e Looker Studio para acompanhar volumetria, latência, conversão e a saúde de cada integração.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= PROJETOS ================= -->
+    <section class="section" id="projetos">
+      <div class="container">
+        <header class="section-head reveal">
+          <p class="kicker">// case studies</p>
+          <h2>Projetos em produção</h2>
+          <p class="section-lead">Cada projeto contado como problema → arquitetura → impacto.</p>
+        </header>
+
+        <!-- Case 1 -->
+        <article class="case reveal">
+          <div class="case-meta">
+            <span class="case-badge">2025 — presente</span>
+            <h3>Ecossistema autônomo de atendimento, qualificação e agendamento</h3>
+            <p class="case-context">Sonax · Especialista em Automação, APIs &amp; Chatbots IA</p>
+            <ul class="chips">
+              <li>n8n</li><li>WhatsApp Business API</li><li>LLM Tool Calling</li>
+              <li>PostgreSQL</li><li>Supabase</li><li>JavaScript</li><li>Docker</li><li>Looker Studio</li>
+            </ul>
+          </div>
+
+          <div class="case-body">
+            <div class="case-block">
+              <h4><i class='bx bx-error-circle'></i> Problema</h4>
+              <p>Alto volume de atendimentos de entrada, leads perdidos por demora na resposta, consultas manuais a sistemas legados e CRMs, e uma equipe sobrecarregada com tarefas repetitivas como abrir e consultar tickets.</p>
+            </div>
+
+            <div class="case-block">
+              <h4><i class='bx bx-sitemap'></i> Arquitetura</h4>
+              <ol class="steps">
+                <li><strong>Ingestão event-driven</strong> — webhooks do WhatsApp Business API e canais corporativos, com sanitização do payload em JavaScript e controle de concorrência por sessão.</li>
+                <li><strong>Memória e estado</strong> — histórico e contexto da conversa persistidos em PostgreSQL/Supabase.</li>
+                <li><strong>Cérebro agêntico</strong> — agente LLM com tool calling disparando funções reais via REST:
+                  <code>verificar_disponibilidade</code> <code>confirmar_agendamento</code> <code>consultar_ticket</code> <code>escalar_atendimento</code>
+                </li>
+                <li><strong>Resiliência</strong> — sub-fluxos modulares no n8n, Error Trigger para falhas de API e deploy em Docker numa VPS dedicada.</li>
+              </ol>
+            </div>
+
+            <div class="case-block case-impact">
+              <h4><i class='bx bx-trending-up'></i> Impacto</h4>
+              <p>Atendimento 24/7 com resposta imediata, qualificação e agendamento sem intervenção humana, equipe liberada das tarefas repetitivas e escalonamento para humano só quando faz sentido — tudo monitorado por dashboards de volumetria e latência.</p>
+            </div>
+          </div>
+        </article>
+
+        <!-- Case 2 -->
+        <article class="case case-reverse reveal">
+          <div class="case-meta">
+            <span class="case-badge">2024 — 2025 · Produto independente</span>
+            <h3>EasyRotas</h3>
+            <p class="case-context">App full-stack de logística, mobilidade e telemetria</p>
+            <ul class="chips">
+              <li>React</li><li>Tailwind CSS</li><li>Lovable</li><li>Cursor</li>
+              <li>Supabase</li><li>PostgreSQL</li><li>APIs de mapas</li>
+            </ul>
+
+            <!-- Mockup do app (substitua por prints reais em img/) -->
+            <div class="phone" aria-label="Ilustração da interface do EasyRotas">
+              <div class="phone-notch"></div>
+              <div class="phone-screen">
+                <div class="app-top">
+                  <span class="app-logo"><i class='bx bx-navigation'></i> EasyRotas</span>
+                  <i class='bx bx-bell'></i>
+                </div>
+                <div class="app-card app-import">
+                  <i class='bx bx-file'></i>
+                  <div><strong>romaneio_shopee.pdf</strong><small>32 paradas importadas</small></div>
+                </div>
+                <div class="app-map">
+                  <svg viewBox="0 0 200 110" aria-hidden="true">
+                    <path class="route" d="M15 90 C 45 80, 40 40, 75 45 S 120 85, 145 55 S 170 20, 188 22"/>
+                    <circle cx="15" cy="90" r="5" class="pin start"/>
+                    <circle cx="75" cy="45" r="4" class="pin"/>
+                    <circle cx="145" cy="55" r="4" class="pin"/>
+                    <circle cx="188" cy="22" r="5" class="pin end"/>
+                  </svg>
+                </div>
+                <div class="app-stats">
+                  <div><small>Paradas</small><strong>32</strong></div>
+                  <div><small>Distância</small><strong>48 km</strong></div>
+                  <div><small>Tempo</small><strong>3h10</strong></div>
+                </div>
+                <div class="app-btn">Iniciar rota otimizada</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="case-body">
+            <div class="case-block">
+              <h4><i class='bx bx-error-circle'></i> Problema</h4>
+              <p>Entregadores e operações logísticas precisam importar romaneios em PDF, XLSX ou CSV de plataformas como Shopee e Mercado Livre e sequenciar as paradas para gastar menos tempo e combustível no trânsito.</p>
+            </div>
+
+            <div class="case-block">
+              <h4><i class='bx bx-sitemap'></i> Arquitetura</h4>
+              <ol class="steps">
+                <li><strong>Vibe Coding + engenharia de dados</strong> — construído de ponta a ponta com Lovable e Cursor, com o parsing e a modelagem dos dados feitos à mão.</li>
+                <li><strong>Frontend mobile-first</strong> — React + Tailwind, dark mode, pensado para uso rápido do motorista em rota: leitura de romaneios, notificações compactas, suporte por IA e menu de perfil.</li>
+                <li><strong>Backend &amp; dados</strong> — APIs de mapas e geolocalização para calcular itinerários, com Supabase/PostgreSQL, autenticação e controle de acesso (RLS).</li>
+              </ol>
+            </div>
+
+            <div class="case-block case-impact">
+              <h4><i class='bx bx-trending-up'></i> Impacto</h4>
+              <p>Uma dor real de mobilidade urbana transformada em software funcional completo em tempo recorde — do upload do romaneio à rota otimizada no celular.</p>
+            </div>
+          </div>
+        </article>
+
+        <!-- Case 3 -->
+        <article class="case reveal">
+          <div class="case-meta">
+            <span class="case-badge">Integração corporativa</span>
+            <h3>Orquestração corporativa, ITSM &amp; Microsoft Graph API</h3>
+            <p class="case-context">Projetos de integração e sustentação</p>
+            <ul class="chips">
+              <li>Microsoft Graph API</li><li>Power Automate</li><li>APIs REST</li>
+              <li>ITSM</li><li>KCS</li><li>Teams</li>
+            </ul>
+          </div>
+
+          <div class="case-body">
+            <div class="case-block">
+              <h4><i class='bx bx-error-circle'></i> Problema</h4>
+              <p>Rotinas internas manuais, aprovações espalhadas em e-mails, gestão de acessos lenta e chatbots sem acesso à base de conhecimento nem ao sistema de tickets.</p>
+            </div>
+
+            <div class="case-block">
+              <h4><i class='bx bx-sitemap'></i> Arquitetura</h4>
+              <ol class="steps">
+                <li><strong>Conectores REST</strong> e integração via Microsoft Graph API e Power Automate.</li>
+                <li><strong>Aprovações multipartes</strong> e automação de gestão de acessos e identidades.</li>
+                <li><strong>Chatbots integrados</strong> a bases de conhecimento (KCS) e ao ITSM para abrir, consultar e atualizar tickets via API.</li>
+              </ol>
+            </div>
+
+            <div class="case-block case-impact">
+              <h4><i class='bx bx-trending-up'></i> Impacto</h4>
+              <p>Processos internos rastreáveis e automáticos, menos chamados repetitivos para o suporte e respostas consistentes baseadas na metodologia da empresa.</p>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ================= STACK ================= -->
+    <section class="section section-alt" id="stack">
+      <div class="container">
+        <header class="section-head reveal">
+          <p class="kicker">// stack</p>
+          <h2>Ferramentas que uso em produção</h2>
+        </header>
+
+        <div class="stack-grid">
+          <article class="stack-card reveal">
+            <h3><i class='bx bx-brain'></i> IA &amp; Agentes</h3>
+            <ul class="chips">
+              <li>OpenAI</li><li>Claude</li><li>Gemini</li><li>OpenRouter</li><li>Ollama</li><li>HuggingFace</li>
+              <li>Tool Calling</li><li>MCP</li><li>RAG</li><li>Embeddings</li><li>Re-ranking</li>
+              <li>pgvector</li><li>Pinecone</li><li>LLM-as-a-Judge</li><li>Guardrails</li>
+            </ul>
+          </article>
+
+          <article class="stack-card reveal">
+            <h3><i class='bx bx-git-repo-forked'></i> Automação &amp; Orquestração</h3>
+            <ul class="chips">
+              <li>n8n</li><li>Power Automate</li><li>Power Platform</li><li>Make</li>
+              <li>Webhooks</li><li>Filas assíncronas</li><li>Error Triggers</li><li>Retry policies</li>
+              <li>WhatsApp Business API</li><li>Teams</li><li>Slack</li><li>Microsoft Graph</li><li>CRM / ERP / ITSM</li>
+            </ul>
+          </article>
+
+          <article class="stack-card reveal">
+            <h3><i class='bx bx-server'></i> Backend &amp; Dados</h3>
+            <ul class="chips">
+              <li>Python</li><li>FastAPI</li><li>Flask</li><li>Node.js</li><li>JavaScript</li><li>TypeScript</li>
+              <li>APIs REST</li><li>Postman</li><li>PostgreSQL</li><li>Supabase</li><li>RLS</li>
+              <li>SQL</li><li>NoSQL</li><li>Looker Studio</li>
+            </ul>
+          </article>
+
+          <article class="stack-card reveal">
+            <h3><i class='bx bx-palette'></i> Vibe Coding &amp; Frontend</h3>
+            <ul class="chips">
+              <li>Lovable</li><li>Cursor</li><li>Claude Code</li><li>Codex</li><li>Bolt</li><li>v0</li><li>Replit</li>
+              <li>React</li><li>Tailwind CSS</li><li>HTML</li><li>CSS</li><li>PWA</li>
+            </ul>
+          </article>
+
+          <article class="stack-card reveal">
+            <h3><i class='bx bx-cube'></i> Infra &amp; Engenharia</h3>
+            <ul class="chips">
+              <li>Docker</li><li>Linux / VPS</li><li>Proxy reverso</li><li>SSL</li>
+              <li>Git</li><li>GitHub</li><li>PoCs</li><li>Diagramas de arquitetura</li><li>SDD</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= SOBRE ================= -->
+    <section class="section" id="sobre">
+      <div class="container about-grid">
+        <div class="about-photo reveal">
+          <img src="img/file.png" alt="Foto de Cassio Maia Novaes" loading="lazy">
+        </div>
+
+        <div class="about-content reveal">
+          <p class="kicker">// sobre</p>
+          <h2>Engenharia prática, entrega rápida</h2>
+          <p>
+            Sou de Goiânia e trabalho construindo soluções de IA que rodam de verdade: agentes que atendem clientes,
+            automações que eliminam trabalho manual e produtos que nascem de uma dor real.
+          </p>
+          <p>
+            Uso IA generativa para acelerar tudo o que é repetitivo e escrevo código onde precisa haver garantia —
+            validação de dados, integrações críticas, infraestrutura. O resultado são entregas rápidas que continuam
+            de pé depois do demo.
+          </p>
+
+          <ul class="timeline">
+            <li>
+              <span class="tl-date">2025 — hoje</span>
+              <strong>Especialista em Automação, APIs &amp; Chatbots IA</strong>
+              <small>Sonax</small>
+            </li>
+            <li>
+              <span class="tl-date">2024 — 2025</span>
+              <strong>Criador do EasyRotas</strong>
+              <small>Produto independente</small>
+            </li>
+            <li>
+              <span class="tl-date">até 06/2026</span>
+              <strong>Tecnólogo em Análise e Desenvolvimento de Sistemas</strong>
+              <small>Faculdade Estácio de Sá</small>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= CONTATO ================= -->
+    <section class="section section-alt contact" id="contato">
+      <div class="container">
+        <header class="section-head reveal">
+          <p class="kicker">// contato</p>
+          <h2>Tem um processo que deveria rodar sozinho?</h2>
+          <p class="section-lead">Me conta a dor. Eu desenho a arquitetura e entrego funcionando.</p>
+        </header>
+
+        <div class="contact-grid">
+          <a class="contact-card reveal" href="mailto:cassiom.dev@gmail.com">
+            <i class='bx bx-envelope'></i>
+            <span>E-mail</span>
+            <strong>cassiom.dev@gmail.com</strong>
+          </a>
+          <a class="contact-card reveal" href="https://www.linkedin.com/in/cassio-maia-n/" target="_blank" rel="noopener">
+            <i class='bx bxl-linkedin'></i>
+            <span>LinkedIn</span>
+            <strong>/in/cassio-maia-n</strong>
+          </a>
+          <a class="contact-card reveal" href="https://wa.me/5562981914130" target="_blank" rel="noopener">
+            <i class='bx bxl-whatsapp'></i>
+            <span>WhatsApp</span>
+            <strong>(62) 98191-4130</strong>
+          </a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <p>&copy; <span id="year">2026</span> Cassio Maia Novaes · AI Builder</p>
+      <p class="footer-mono">built with HTML, CSS &amp; JS · no framework</p>
+    </div>
+  </footer>
+
+  <script src="js/script.js"></script>
 </body>
-<script src="js/script.js">
-</script>
 </html>
