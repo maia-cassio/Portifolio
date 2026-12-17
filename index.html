@@ -185,8 +185,65 @@
           <p class="section-lead">Cada projeto contado como problema → arquitetura → impacto.</p>
         </header>
 
+        <!-- Case open-source com demo ao vivo -->
+        <article class="case reveal" id="clinic-agent">
+          <div class="case-meta">
+            <span class="case-badge">2026 · Open-source · demo ao vivo</span>
+            <h3>clinic-agent — agente de atendimento para clínicas</h3>
+            <p class="case-context">Agenda, remarca, cancela e confirma consultas por chat e WhatsApp</p>
+            <ul class="chips">
+              <li>TypeScript</li><li>MCP</li><li>Vercel AI SDK</li><li>Fastify</li>
+              <li>PostgreSQL</li><li>Drizzle</li><li>React</li><li>Docker</li><li>LLM evals</li>
+            </ul>
+
+            <!-- Prévia do chat (ilustração) -->
+            <div class="demo-preview" aria-hidden="true">
+              <div class="dp-msg dp-user">Quero marcar dermatologia amanhã</div>
+              <div class="dp-msg dp-bot">Tenho sex., 18/12 às 08:00 com a Dra. Carla Mendes. Posso agendar?</div>
+              <div class="dp-card">
+                <span><i class='bx bx-calendar-check'></i> Agendar Dermatologia</span>
+                <span class="dp-confirm">Confirmar</span>
+              </div>
+            </div>
+
+            <div class="demo-cta">
+              <button type="button" class="btn btn-primary" data-demo-open>
+                <i class='bx bx-play-circle'></i> Testar ao vivo
+              </button>
+              <a class="btn btn-ghost" href="https://github.com/maia-cassio/clinic-agent" target="_blank" rel="noopener">
+                <i class='bx bxl-github'></i> Ver código
+              </a>
+            </div>
+            <p class="demo-hint">Paciente de teste (fictício): telefone <code>(11) 90000-0001</code>, nascimento <code>01/01/1960</code>.</p>
+          </div>
+
+          <div class="case-body">
+            <div class="case-block">
+              <h4><i class='bx bx-error-circle'></i> Problema</h4>
+              <p>Recepções de clínicas gastam o dia agendando por telefone e WhatsApp, e pacientes esquecem consultas. Um agente que resolve isso precisa mexer na agenda de verdade sem inventar horário nem alterar a consulta da pessoa errada.</p>
+            </div>
+
+            <div class="case-block">
+              <h4><i class='bx bx-sitemap'></i> Arquitetura</h4>
+              <ol class="steps">
+                <li><strong>MCP server próprio</strong> — seis ferramentas sobre uma API de clínica fictícia, com padrão adapter para plugar um ERP real:
+                  <code>search_patient</code> <code>find_available_slots</code> <code>book_appointment</code> <code>reschedule_appointment</code> <code>cancel_appointment</code> <code>confirm_appointment</code>
+                </li>
+                <li><strong>Agente agnóstico de provedor</strong> — Claude, GPT ou Gemini via Vercel AI SDK, no chat web e no WhatsApp (Evolution API).</li>
+                <li><strong>Guardrails em código</strong> — toda alteração pede confirmação do paciente com aprovação assinada (HMAC), o agente só age sobre horários que as ferramentas devolveram, e o chat web identifica o paciente por telefone + data de nascimento.</li>
+                <li><strong>Operação</strong> — lembrete D-1 com confirmação pelo WhatsApp, painel da equipe com custo por atendimento e taxa de confirmação, deploy em um único container.</li>
+              </ol>
+            </div>
+
+            <div class="case-block case-impact">
+              <h4><i class='bx bx-trending-up'></i> Destaques</h4>
+              <p>Mais de 120 testes automatizados e evals do agente no GitHub Actions. Na demo você agenda uma consulta, recebe o lembrete no simulador de WhatsApp e responde "sim" — tudo com dados fictícios.</p>
+            </div>
+          </div>
+        </article>
+
         <!-- Case 1 -->
-        <article class="case reveal">
+        <article class="case case-reverse reveal">
           <div class="case-meta">
             <span class="case-badge">2025 — presente</span>
             <h3>Ecossistema autônomo de atendimento, qualificação e agendamento</h3>
@@ -223,7 +280,7 @@
         </article>
 
         <!-- Case 2 -->
-        <article class="case case-reverse reveal">
+        <article class="case reveal">
           <div class="case-meta">
             <span class="case-badge">2024 — 2025 · Produto independente</span>
             <h3>EasyRotas</h3>
@@ -287,7 +344,7 @@
         </article>
 
         <!-- Case 3 -->
-        <article class="case reveal">
+        <article class="case case-reverse reveal">
           <div class="case-meta">
             <span class="case-badge">Integração corporativa</span>
             <h3>Orquestração corporativa, ITSM &amp; Microsoft Graph API</h3>
@@ -455,6 +512,19 @@
       <p class="footer-mono">built with HTML, CSS &amp; JS · no framework</p>
     </div>
   </footer>
+
+  <!-- Demo ao vivo do clinic-agent (aberta pelo botão "Testar ao vivo") -->
+  <dialog class="demo-dialog" id="demo-dialog" aria-labelledby="demo-dialog-title">
+    <header class="demo-dialog-head">
+      <p id="demo-dialog-title"><span class="dot"></span> clinic-agent · demo ao vivo · dados fictícios</p>
+      <div class="demo-dialog-actions">
+        <a href="https://clinic-agent-gvjh.onrender.com" target="_blank" rel="noopener" aria-label="Abrir a demo em nova aba"><i class='bx bx-link-external'></i></a>
+        <button type="button" data-demo-close aria-label="Fechar a demo"><i class='bx bx-x'></i></button>
+      </div>
+    </header>
+    <p class="demo-loading" id="demo-loading">Preparando a demonstração… na primeira visita do dia o servidor gratuito leva cerca de 1 minuto para acordar.</p>
+    <iframe class="demo-frame" id="demo-frame" title="Demo do clinic-agent: chat web e simulador de WhatsApp"></iframe>
+  </dialog>
 
   <script src="js/script.js"></script>
 </body>
