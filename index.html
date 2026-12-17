@@ -8,6 +8,8 @@
   <meta property="og:title" content="Cassio Maia Novaes | AI Builder">
   <meta property="og:description" content="Agentes, automação e software de IA em produção — da dor de negócio ao produto funcionando em dias.">
   <meta property="og:type" content="website">
+  <meta property="og:url" content="https://maia-cassio.github.io/Portifolio/">
+  <meta property="og:image" content="https://maia-cassio.github.io/Portifolio/img/cassio-maia.jpg">
   <meta name="theme-color" content="#0a0e13">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%230a0e13'/><text x='16' y='22' text-anchor='middle' font-family='monospace' font-size='16' font-weight='700' fill='%2322d3ee'>CM</text></svg>">
 
@@ -62,6 +64,7 @@
 
           <ul class="hero-tags" aria-label="Especialidades">
             <li>Agentes &amp; Tool Calling</li>
+            <li>MCP &amp; LLM evals</li>
             <li>RAG &amp; pgvector</li>
             <li>n8n &amp; Webhooks</li>
             <li>Python · Node.js</li>
@@ -70,6 +73,7 @@
 
           <div class="hero-actions">
             <a href="#projetos" class="btn btn-primary">Ver projetos <i class='bx bx-right-arrow-alt'></i></a>
+            <a href="#clinic-agent" class="btn btn-ghost"><i class='bx bx-play-circle'></i> Testar um agente ao vivo</a>
             <a href="#contato" class="btn btn-ghost">Falar comigo</a>
           </div>
 
@@ -181,12 +185,75 @@
       <div class="container">
         <header class="section-head reveal">
           <p class="kicker">// case studies</p>
-          <h2>Projetos em produção</h2>
+          <h2>Projetos em produção e open-source</h2>
           <p class="section-lead">Cada projeto contado como problema → arquitetura → impacto.</p>
         </header>
 
+        <!-- Case open-source com demo ao vivo -->
+        <article class="case reveal" id="clinic-agent">
+          <div class="case-meta">
+            <span class="case-badge">2026 · Open-source · demo ao vivo</span>
+            <h3>clinic-agent — agente de atendimento para clínicas</h3>
+            <p class="case-context">Agenda, remarca, cancela e confirma consultas por chat e WhatsApp</p>
+            <ul class="chips">
+              <li>TypeScript</li><li>MCP</li><li>Vercel AI SDK</li><li>Fastify</li>
+              <li>PostgreSQL</li><li>Drizzle</li><li>React</li><li>Docker</li><li>LLM evals</li>
+            </ul>
+
+            <!-- Prévia do chat: clicar abre a demo -->
+            <a class="demo-preview" href="https://clinic-agent-gvjh.onrender.com" target="_blank" rel="noopener" data-demo-open
+               aria-label="Abrir a demo ao vivo do clinic-agent">
+              <div class="dp-msg dp-user">Quero marcar dermatologia amanhã</div>
+              <div class="dp-msg dp-bot">Tenho sex., 18/12 às 08:00 com a Dra. Carla Mendes. Posso agendar?</div>
+              <div class="dp-card">
+                <span><i class='bx bx-calendar-check'></i> Agendar Dermatologia</span>
+                <span class="dp-confirm">Confirmar</span>
+              </div>
+              <span class="dp-hover"><i class='bx bx-play-circle'></i> Clique para testar</span>
+            </a>
+
+            <div class="demo-cta">
+              <button type="button" class="btn btn-primary" data-demo-open>
+                <i class='bx bx-play-circle'></i> Testar ao vivo
+              </button>
+              <a class="btn btn-ghost" href="https://github.com/maia-cassio/clinic-agent" target="_blank" rel="noopener">
+                <i class='bx bxl-github'></i> Ver código
+              </a>
+            </div>
+            <p class="demo-link">
+              <i class='bx bx-link-external'></i> Demo:
+              <a href="https://clinic-agent-gvjh.onrender.com" target="_blank" rel="noopener">clinic-agent-gvjh.onrender.com</a>
+            </p>
+            <p class="demo-hint">Paciente de teste (fictício): telefone <code>(11) 90000-0001</code>, nascimento <code>01/01/1960</code>.</p>
+          </div>
+
+          <div class="case-body">
+            <div class="case-block">
+              <h4><i class='bx bx-error-circle'></i> Problema</h4>
+              <p>Recepções de clínicas gastam o dia agendando por telefone e WhatsApp, e pacientes esquecem consultas. Um agente que resolve isso precisa mexer na agenda de verdade sem inventar horário nem alterar a consulta da pessoa errada.</p>
+            </div>
+
+            <div class="case-block">
+              <h4><i class='bx bx-sitemap'></i> Arquitetura</h4>
+              <ol class="steps">
+                <li><strong>MCP server próprio</strong> — seis ferramentas sobre uma API de clínica fictícia, com padrão adapter para plugar um ERP real:
+                  <code>search_patient</code> <code>find_available_slots</code> <code>book_appointment</code> <code>reschedule_appointment</code> <code>cancel_appointment</code> <code>confirm_appointment</code>
+                </li>
+                <li><strong>Agente agnóstico de provedor</strong> — Claude, GPT ou Gemini via Vercel AI SDK, no chat web e no WhatsApp (Evolution API).</li>
+                <li><strong>Guardrails em código</strong> — toda alteração pede confirmação do paciente com aprovação assinada (HMAC), o agente só age sobre horários que as ferramentas devolveram, e o chat web identifica o paciente por telefone + data de nascimento.</li>
+                <li><strong>Operação</strong> — lembrete D-1 com confirmação pelo WhatsApp, painel da equipe com custo por atendimento e taxa de confirmação, deploy em um único container.</li>
+              </ol>
+            </div>
+
+            <div class="case-block case-impact">
+              <h4><i class='bx bx-trending-up'></i> Destaques</h4>
+              <p>Mais de 120 testes automatizados e evals do agente no GitHub Actions. Na demo você agenda uma consulta, recebe o lembrete no simulador de WhatsApp e responde "sim" — tudo com dados fictícios.</p>
+            </div>
+          </div>
+        </article>
+
         <!-- Case 1 -->
-        <article class="case reveal">
+        <article class="case case-reverse reveal">
           <div class="case-meta">
             <span class="case-badge">2025 — presente</span>
             <h3>Ecossistema autônomo de atendimento, qualificação e agendamento</h3>
@@ -223,7 +290,7 @@
         </article>
 
         <!-- Case 2 -->
-        <article class="case case-reverse reveal">
+        <article class="case reveal">
           <div class="case-meta">
             <span class="case-badge">2024 — 2025 · Produto independente</span>
             <h3>EasyRotas</h3>
@@ -287,7 +354,7 @@
         </article>
 
         <!-- Case 3 -->
-        <article class="case reveal">
+        <article class="case case-reverse reveal">
           <div class="case-meta">
             <span class="case-badge">Integração corporativa</span>
             <h3>Orquestração corporativa, ITSM &amp; Microsoft Graph API</h3>
@@ -337,6 +404,7 @@
               <li>OpenAI</li><li>Claude</li><li>Gemini</li><li>OpenRouter</li><li>Ollama</li><li>HuggingFace</li>
               <li>Tool Calling</li><li>MCP</li><li>RAG</li><li>Embeddings</li><li>Re-ranking</li>
               <li>pgvector</li><li>Pinecone</li><li>LLM-as-a-Judge</li><li>Guardrails</li>
+              <li>Vercel AI SDK</li><li>LLM evals</li>
             </ul>
           </article>
 
@@ -345,7 +413,7 @@
             <ul class="chips">
               <li>n8n</li><li>Power Automate</li><li>Power Platform</li><li>Make</li>
               <li>Webhooks</li><li>Filas assíncronas</li><li>Error Triggers</li><li>Retry policies</li>
-              <li>WhatsApp Business API</li><li>Teams</li><li>Slack</li><li>Microsoft Graph</li><li>CRM / ERP / ITSM</li>
+              <li>WhatsApp Business API</li><li>Evolution API</li><li>Teams</li><li>Slack</li><li>Microsoft Graph</li><li>CRM / ERP / ITSM</li>
             </ul>
           </article>
 
@@ -354,7 +422,7 @@
             <ul class="chips">
               <li>Python</li><li>FastAPI</li><li>Flask</li><li>Node.js</li><li>JavaScript</li><li>TypeScript</li>
               <li>APIs REST</li><li>Postman</li><li>PostgreSQL</li><li>Supabase</li><li>RLS</li>
-              <li>SQL</li><li>NoSQL</li><li>Looker Studio</li>
+              <li>SQL</li><li>NoSQL</li><li>Looker Studio</li><li>Fastify</li><li>Drizzle ORM</li>
             </ul>
           </article>
 
@@ -370,7 +438,7 @@
             <h3><i class='bx bx-cube'></i> Infra &amp; Engenharia</h3>
             <ul class="chips">
               <li>Docker</li><li>Linux / VPS</li><li>Proxy reverso</li><li>SSL</li>
-              <li>Git</li><li>GitHub</li><li>PoCs</li><li>Diagramas de arquitetura</li><li>SDD</li>
+              <li>Git</li><li>GitHub</li><li>GitHub Actions (CI)</li><li>Render</li><li>Neon</li><li>PoCs</li><li>Diagramas de arquitetura</li><li>SDD</li>
             </ul>
           </article>
         </div>
@@ -381,7 +449,7 @@
     <section class="section" id="sobre">
       <div class="container about-grid">
         <div class="about-photo reveal">
-          <img src="img/file.png" alt="Foto de Cassio Maia Novaes" loading="lazy">
+          <img src="img/cassio-maia.jpg" alt="Foto de Cassio Maia Novaes" width="400" height="400" loading="lazy">
         </div>
 
         <div class="about-content reveal">
@@ -404,14 +472,19 @@
               <small>Sonax</small>
             </li>
             <li>
+              <span class="tl-date">2026</span>
+              <strong>Criador do clinic-agent</strong>
+              <small>Projeto open-source · <a href="#clinic-agent">demo ao vivo</a></small>
+            </li>
+            <li>
               <span class="tl-date">2024 — 2025</span>
               <strong>Criador do EasyRotas</strong>
               <small>Produto independente</small>
             </li>
             <li>
-              <span class="tl-date">até 06/2026</span>
+              <span class="tl-date">conclusão prevista: 12/2026</span>
               <strong>Tecnólogo em Análise e Desenvolvimento de Sistemas</strong>
-              <small>Faculdade Estácio de Sá</small>
+              <small>Gran Faculdade</small>
             </li>
           </ul>
         </div>
@@ -455,6 +528,19 @@
       <p class="footer-mono">built with HTML, CSS &amp; JS · no framework</p>
     </div>
   </footer>
+
+  <!-- Demo ao vivo do clinic-agent (aberta pelo botão "Testar ao vivo") -->
+  <dialog class="demo-dialog" id="demo-dialog" aria-labelledby="demo-dialog-title">
+    <header class="demo-dialog-head">
+      <p id="demo-dialog-title"><span class="dot"></span> clinic-agent · demo ao vivo · dados fictícios</p>
+      <div class="demo-dialog-actions">
+        <a href="https://clinic-agent-gvjh.onrender.com" target="_blank" rel="noopener" aria-label="Abrir a demo em nova aba"><i class='bx bx-link-external'></i></a>
+        <button type="button" data-demo-close aria-label="Fechar a demo"><i class='bx bx-x'></i></button>
+      </div>
+    </header>
+    <p class="demo-loading" id="demo-loading">Preparando a demonstração… na primeira visita do dia o servidor gratuito leva cerca de 1 minuto para acordar.</p>
+    <iframe class="demo-frame" id="demo-frame" title="Demo do clinic-agent: chat web e simulador de WhatsApp"></iframe>
+  </dialog>
 
   <script src="js/script.js"></script>
 </body>

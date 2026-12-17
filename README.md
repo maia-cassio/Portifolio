@@ -8,7 +8,7 @@ Portfólio profissional de **AI Builder**: agentes de IA, automação de process
 
 - **Diferencial:** a interseção entre orquestração low-code (n8n, Power Automate, Make), Vibe Coding e engenharia de software
 - **Como eu penso:** problema → arquitetura → impacto
-- **Projetos em produção:** ecossistema de atendimento, qualificação e agendamento via WhatsApp com agentes LLM e tool calling
+- **Projetos:** o [clinic-agent](https://github.com/maia-cassio/clinic-agent), agente open-source para clínicas com [demo ao vivo](https://clinic-agent-gvjh.onrender.com) aberta dentro do site; ecossistema de atendimento, qualificação e agendamento via WhatsApp com agentes LLM e tool calling; EasyRotas; integrações corporativas
 - **Stack, sobre e contato**
 
 ## Tecnologias do site

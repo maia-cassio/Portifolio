@@ -220,6 +220,38 @@ if (flow && flowPanel) {
 }
 
 /* =========================================================
+   Demo ao vivo do clinic-agent
+   ========================================================= */
+const DEMO_URL = 'https://clinic-agent-gvjh.onrender.com';
+const demoDialog = document.getElementById('demo-dialog');
+
+if (demoDialog) {
+    const frame = document.getElementById('demo-frame');
+    const loading = document.getElementById('demo-loading');
+
+    // O servidor gratuito dorme sem uso: acorda ao carregar a página, antes do clique.
+    fetch(`${DEMO_URL}/health`, { mode: 'no-cors' }).catch(() => {});
+
+    document.querySelectorAll('[data-demo-open]').forEach((btn) => btn.addEventListener('click', (e) => {
+        // No celular a demo fica apertada num painel: abre em nova aba (um link já faz isso sozinho).
+        if (window.matchMedia('(max-width: 768px)').matches || typeof demoDialog.showModal !== 'function') {
+            if (btn.tagName !== 'A') window.open(DEMO_URL, '_blank', 'noopener');
+            return;
+        }
+        e.preventDefault();
+        if (!frame.src) {
+            frame.addEventListener('load', () => { loading.hidden = true; }, { once: true });
+            frame.src = `${DEMO_URL}/?embed=1`;
+        }
+        demoDialog.showModal();
+    }));
+
+    demoDialog.querySelector('[data-demo-close]').addEventListener('click', () => demoDialog.close());
+    // fechar ao clicar fora do painel
+    demoDialog.addEventListener('click', (e) => { if (e.target === demoDialog) demoDialog.close(); });
+}
+
+/* =========================================================
    Ano no rodapé
    ========================================================= */
 const year = document.getElementById('year');
