@@ -232,12 +232,13 @@ if (demoDialog) {
     // O servidor gratuito dorme sem uso: acorda ao carregar a página, antes do clique.
     fetch(`${DEMO_URL}/health`, { mode: 'no-cors' }).catch(() => {});
 
-    document.querySelectorAll('[data-demo-open]').forEach((btn) => btn.addEventListener('click', () => {
-        // No celular a demo fica apertada num painel: abre em nova aba.
+    document.querySelectorAll('[data-demo-open]').forEach((btn) => btn.addEventListener('click', (e) => {
+        // No celular a demo fica apertada num painel: abre em nova aba (um link já faz isso sozinho).
         if (window.matchMedia('(max-width: 768px)').matches || typeof demoDialog.showModal !== 'function') {
-            window.open(DEMO_URL, '_blank', 'noopener');
+            if (btn.tagName !== 'A') window.open(DEMO_URL, '_blank', 'noopener');
             return;
         }
+        e.preventDefault();
         if (!frame.src) {
             frame.addEventListener('load', () => { loading.hidden = true; }, { once: true });
             frame.src = `${DEMO_URL}/?embed=1`;

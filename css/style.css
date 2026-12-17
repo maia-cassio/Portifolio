@@ -1136,3 +1136,22 @@ code {
 
 .demo-loading { padding: 1.25rem 1rem; font-size: .9rem; color: var(--muted); }
 .demo-frame { flex: 1; width: 100%; border: 0; background: var(--surface); }
+
+/* prévia clicável e link da demo */
+a.demo-preview { position: relative; color: inherit; transition: transform .2s, box-shadow .2s, border-color .2s; }
+a.demo-preview:hover { transform: translateY(-2px); border-color: var(--accent); }
+.dp-hover {
+    justify-self: center;
+    display: inline-flex;
+    align-items: center;
+    gap: .3rem;
+    font-family: var(--mono);
+    font-size: .75rem;
+    color: var(--accent);
+}
+.dp-hover i { font-size: 1rem; }
+
+.demo-link { display: flex; flex-wrap: wrap; align-items: center; gap: .35rem; margin-top: 1rem; font-size: .9rem; color: var(--muted); }
+.demo-link a { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; word-break: break-all; }
+.demo-link a:hover { color: var(--text); }
+.timeline small a { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
